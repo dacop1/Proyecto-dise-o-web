@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor con historia</title>
+
+    <!-- 1) Main external stylesheet (always applied) -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- 2) Alternate stylesheet: comes AFTER so it can redefine the variables -->
+    <link rel="alternate stylesheet" href="estilos-oscuro.css" title="Tema oscuro">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-header__nav">
+            <h3 class="site-header__brand">Sabor con historia.</h3>
+            <ul class="menu">
+                <li><a class="menu__link menu__link--active" href="index-en.html" aria-current="page">Home</a></li>
+                <li><a class="menu__link" href="historia-en.html">Our Story</a></li>
+                <li><a class="menu__link" href="carta-en.html">Menu</a></li>
+                <li><a class="menu__link">Reservations</a></li>
+                <li><a class="menu__link" href="index.html">ES</a> | EN</li>
+                <li><button class="btn" onclick="cambiarTema(this)">Dark mode</button></li>
+                <li><button class="btn">Book a table</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <p class="badge">Prado del Rey · Cádiz</p>
+        <h1 class="page-title page-title--home">Tradition you can taste</h1>
+        <p class="lead">Traditional Andalusian cooking, made with local produce, in the historic Pósito de
+            Labradores. A place with memory, made for sitting down slowly.</p>
+        <p class="text-center">
+            <button class="btn">Discover the menu</button>
+            <button class="btn">Book a table</button>
+        </p>
+        <article>
+            <section>
+                <p class="eyebrow">OUR KITCHEN</p>
+                <h2 class="section-title">Flavours of our land</h2>
+                <a href="carta-en.html">See the full menu</a>
+            </section>
+            <section>
+                <p class="eyebrow">OUR STORY</p>
+                <h2 class="section-title" id="historia">A building with memory</h2>
+                <p>
+                    Pósitos were public granaries where farmers stored grain to guarantee
+                    the village's food supply. Today, the Pósito de Labradores in Prado del Rey
+                    is a meeting place once again, now around the table.
+                </p>
+                <p class="text-center">
+                    <a href="historia-en.html">Read our story</a>
+                </p>
+            </section>
+            <section>
+                <p class="eyebrow">FIND US</p>
+                <h2 class="section-title">Always close to you</h2>
+                <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d399.41050232334203!2d-5.557036892830873!3d36.787740159739464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd0d1283fb7f2bff%3A0xf426037abf0cd875!2s11660%20Prado%20del%20Rey%2C%20C%C3%A1diz!5e0!3m2!1ses!2ses!4v1794409449391!5m2!1ses!2ses" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </section>
+            <section>
+                <p class="eyebrow">ALWAYS OPEN</p>
+                <h2 class="section-title section-title--accent">Opening hours</h2>
+                <table class="table table--center">
+                    <thead>
+                        <tr>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                            <th>Saturday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>13:00 - 00:00</td>
+                            <td>13:00 - 00:00</td>
+                            <td>13:00 - 00:00</td>
+                            <td>13:00 - 00:00</td>
+                            <td>13:00 - 00:00</td>
+                            <td>13:00 - 00:00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <p class="eyebrow eyebrow--light">Reservations</p>
+        <h2 class="section-title section-title--footer">Your next story starts at our table</h2>
+        <button class="btn">Make your reservation</button><br><br>
+        <a class="site-footer__link">Prefer to call? +34 956 000 000</a>
+        <p><b>Sabor con historia</b></p>
+        <p>Restaurant-bar in the Pósito de Labradores.</p>
+        <p>
+            <b>Visit us</b><br>Calle Fuente, 14<br>Prado del Rey, Cádiz<br>+34 956 000 000
+            <br>hola@saborconhistoria.es
+        </p>
+
+        <p><b>Links</b></p>
+        <a class="site-footer__link" href="carta-en.html">Menu</a><br>
+        <a class="site-footer__link">Reservations</a><br>
+        <a class="site-footer__link" href="historia-en.html">Our story</a><br>
+
+        <p><b>Follow us</b></p>
+        <a class="site-footer__link">Instagram</a><br>
+        <a class="site-footer__link">Facebook</a><br>
+        <hr class="site-footer__divider">
+        <p class="site-footer__legal">&copy; 2026 Sabor con historia. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Enables or disables the alternate stylesheet "Tema oscuro"
+        function cambiarTema(boton) {
+            var hoja = document.querySelector('link[title="Tema oscuro"]');
+            if (boton.textContent === "Dark mode") {
+                hoja.disabled = false;
+                boton.textContent = "Light mode";
+            } else {
+                hoja.disabled = true;
+                boton.textContent = "Dark mode";
+            }
+        }
+    </script>
+</body>
+</html>
