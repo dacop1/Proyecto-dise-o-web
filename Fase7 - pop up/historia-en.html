@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our story · Sabor con historia</title>
+
+    <!-- Hoja principal: variables, base y componentes (tema claro) -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- Hoja alternativa: solo redefine las variables de color (tema oscuro) -->
+    <link rel="alternate stylesheet" href="estilos-oscuro.css" title="Tema oscuro">
+
+    <!-- Lógica compartida: aplica el tema guardado antes de pintar la página -->
+    <script src="js/tema.js"></script>
+</head>
+<body class="pagina pagina--historia">
+    <header class="cabecera">
+        <nav class="navegacion menu-principal">
+            <h3 class="menu-principal__marca">Sabor con historia.</h3>
+            <ul class="lista-horizontal">
+                <li><a class="menu-principal__enlace" href="index-en.html">Home</a></li>
+                <li><a class="menu-principal__enlace" href="historia-en.html">Our Story</a></li>
+                <li><a class="menu-principal__enlace" href="carta-en.html">Menu</a></li>
+                <li><a class="menu-principal__enlace">Reservations</a></li>
+                <li><a class="menu-principal__enlace" href="historia.html">ES</a> | EN</li>
+                <li><button class="boton" data-accion="tema">Dark mode</button></li>
+                <li><button class="boton" data-accion="reservar">Book a table</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenido">
+        <p class="etiqueta etiqueta--banda">Prado del Rey · Cádiz</p>
+        <h1 class="titulo-pagina">A building with memory</h1>
+        <p class="entradilla">Before it was a table, it was a granary. This is the story of the Pósito de Labradores and how it brings the village together again.</p>
+
+        <article>
+            <section>
+                <p class="etiqueta">WHAT IS A PÓSITO</p>
+                <h2 class="titulo-seccion titulo-seccion--terracota">Everyone's granary</h2>
+                <p>
+                    Pósitos were public granaries where farmers kept the grain. It secured
+                    the village's food in years of poor harvest and was lent out as seed
+                    for the next sowing.
+                </p>
+                <blockquote class="cita">
+                    Save today so that no one goes hungry tomorrow.
+                </blockquote>
+            </section>
+
+            <section>
+                <p class="etiqueta">THE BUILDING</p>
+                <h2 class="titulo-seccion titulo-seccion--terracota">The Pósito de Labradores of Prado del Rey</h2>
+                <p>
+                    The Pósito de Labradores is one of the most memory-filled buildings in
+                    Prado del Rey. For generations its walls held the grain of those who
+                    worked the land of the sierra.
+                </p>
+                <!-- <img src="img/posito.jpg" alt="Facade of the Pósito de Labradores" width="600"> -->
+            </section>
+
+            <section>
+                <p class="etiqueta">TIMELINE</p>
+                <h2 class="titulo-seccion titulo-seccion--terracota">From granary to table</h2>
+                <ol class="lista-pasos">
+                    <li><b>Origin:</b> the village builds the pósito to store the common grain.</li>
+                    <li><b>Centuries of use:</b> farmers use it to store their harvest and borrow seed.</li>
+                    <li><b>Change of use:</b> the building stops serving as a granary.</li>
+                    <li><b>Today:</b> it is restored as a restaurant-bar, a meeting place around the table.</li>
+                </ol>
+            </section>
+
+            <section>
+                <p class="etiqueta">OUR KITCHEN</p>
+                <h2 class="titulo-seccion titulo-seccion--terracota">Local produce, as always</h2>
+                <p>
+                    We stay true to the spirit of the pósito: traditional Andalusian cooking,
+                    made with local produce and meant for sitting down slowly.
+                </p>
+                <p class="u-centrado">
+                    <a href="carta-en.html">See the full menu</a>
+                </p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="pie">
+        <p class="etiqueta etiqueta--pie">Reservations</p>
+        <h2 class="pie__titulo">Your next story starts at our table</h2>
+        <button class="boton" data-accion="reservar">Make your reservation</button><br><br>
+        <a class="pie__enlace">Prefer to call? +34 956 000 000</a>
+        <p><b>Sabor con historia</b></p>
+        <p>Restaurant-bar in the Pósito de Labradores.</p>
+        <p>
+            <b>Visit us</b><br>Calle Fuente, 14<br>Prado del Rey, Cádiz<br>+34 956 000 000
+            <br>hola@saborconhistoria.es
+        </p>
+
+        <p><b>Links</b></p>
+        <a class="pie__enlace" href="carta-en.html">Menu</a><br>
+        <a class="pie__enlace">Reservations</a><br>
+        <a class="pie__enlace" href="historia-en.html">Our story</a><br>
+
+        <p><b>Follow us</b></p>
+        <a class="pie__enlace">Instagram</a><br>
+        <a class="pie__enlace">Facebook</a><br>
+        <hr class="pie__separador">
+        <p class="pie__copyright">&copy; 2026 Sabor con historia. All rights reserved.</p>
+    </footer>
+    <!-- Ventana emergente de reserva (se construye al pulsar un botón de reserva) -->
+    <script src="js/reservas.js"></script>
+</body>
+</html>

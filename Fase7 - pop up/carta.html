@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta | Sabor con historia</title>
+
+    <!-- Hoja principal: variables, base y componentes (tema claro) -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- Hoja alternativa: solo redefine las variables de color (tema oscuro) -->
+    <link rel="alternate stylesheet" href="estilos-oscuro.css" title="Tema oscuro">
+
+    <!-- Lógica compartida: aplica el tema guardado antes de pintar la página -->
+    <script src="js/tema.js"></script>
+</head>
+<body class="pagina">
+    <header class="cabecera">
+        <nav class="navegacion menu-principal">
+            <h3 class="menu-principal__marca">Sabor con historia.</h3>
+            <ul class="lista-horizontal">
+                <li><a class="menu-principal__enlace" href="index.html">Inicio</a></li>
+                <li><a class="menu-principal__enlace" href="index.html#historia">Nuestra Historia</a></li>
+                <li><a class="menu-principal__enlace menu-principal__enlace--activo" href="carta.html" aria-current="page">Carta</a></li>
+                <li><a class="menu-principal__enlace">Reservas</a></li>
+                <li><a class="menu-principal__enlace">ES | EN</a></li>
+                <li><button class="boton" data-accion="tema">Modo oscuro</button></li>
+                <li><button class="boton" data-accion="reservar">Reservar mesa</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenido">
+        <!-- Migas de pan -->
+        <nav class="navegacion migas" aria-label="Migas de pan">
+            <a href="index.html">Inicio</a> &gt; <span>Carta</span>
+        </nav>
+
+        <p class="etiqueta">NUESTRA COCINA</p>
+        <h1 class="titulo-pagina">La carta</h1>
+        <p class="entradilla">Cocina andaluza de siempre, hecha con producto de la tierra. 
+            Platos para compartir, guisos de cuchara y postres caseros.</p>
+
+        <!-- Índice de categorías -->
+        <nav class="navegacion indice-carta" aria-label="Categorías de la carta">
+            <ul class="lista-horizontal indice-carta__lista">
+                <li><a class="indice-carta__enlace" href="#entrantes">Entrantes</a></li>
+                <li><a class="indice-carta__enlace" href="#carnes">Carnes</a></li>
+                <li><a class="indice-carta__enlace" href="#pescados">Pescados</a></li>
+                <li><a class="indice-carta__enlace" href="#postres">Postres</a></li>
+                <li><a class="indice-carta__enlace" href="#bebidas">Bebidas</a></li>
+            </ul>
+        </nav>
+
+        <article>
+            <section id="entrantes">
+                <h2 class="titulo-seccion">Entrantes</h2>
+                <article class="tarjeta plato">
+                    <h3 class="plato__titulo">Tortillitas de camarones</h3>
+                    <p class="plato__texto">Crujientes, con harina de garbanzo y cebolleta.</p>
+                    <p class="plato__texto"><strong class="plato__precio">8,50 €</strong></p>
+                </article>
+                <article class="tarjeta plato">
+                    <h3 class="plato__titulo">Ensaladilla del Pósito</h3>
+                    <p class="plato__texto">Receta casera con atún y mayonesa suave.</p>
+                    <p class="plato__texto"><strong class="plato__precio">6,00 €</strong></p>
+                </article>
+                <article class="tarjeta plato">
+                    <h3 class="plato__titulo">Tabla de ibéricos</h3>
+                    <p class="plato__texto">Jamón, lomo y queso curado con picos de pan.</p>
+                    <p class="plato__texto"><strong class="plato__precio">14,00 €</strong></p>
+                </article>
+                <article class="tarjeta plato">
+                    <h3 class="plato__titulo">Berenjenas con miel de caña</h3>
+                    <p class="plato__texto">Fritas al momento.</p>
+                    <p class="plato__texto"><strong class="plato__precio">7,00 €</strong></p>
+                </article>
+            </section>
+
+            <section id="carnes">
+                <h2 class="titulo-seccion">Carnes</h2>
+                <article class="tarjeta plato">
+                    <h3 class="plato__titulo">Carrillada ibérica al vino tinto</h3>
+                    <p class="plato__texto">Cocinada a fuego lento con puré de patata.</p>
+                    <p class="plato__texto"><strong class="plato__precio">14,50 €</strong></p>
+                </article>
+                <article class="tarjeta plato">
+                    <h3 class="plato__titulo">Solomillo al whisky</h3>
+                    <p class="plato__texto">Con ajitos y patatas panaderas.</p>
+                    <p class="plato__texto"><strong class="plato__precio">13,00 €</strong></p>
+                </article>
+                <article class="tarjeta plato">
+                    <h3 class="plato__titulo">Presa ibérica a la plancha</h3>
+                    <p class="plato__texto">Con pimientos asados.</p>
+                    <p class="plato__texto"><strong class="plato__precio">15,00 €</strong></p>
+                </article>
+            </section>
+
+            <section id="pescados">
+                <h2 class="titulo-seccion">Pescados</h2>
+                <article class="tarjeta plato">
+                    <h3 class="plato__titulo">Pescaíto frito variado</h3>
+                    <p class="plato__texto">Pescado fresco del día, frito al estilo gaditano.</p>
+                    <p class="plato__texto"><strong class="plato__precio">13,50 €</strong></p>
+                </article>
+                <article class="tarjeta plato">
+                    <h3 class="plato__titulo">Atún encebollado</h3>
+                    <p class="plato__texto">Guiso tradicional con cebolla pochada.</p>
+                    <p class="plato__texto"><strong class="plato__precio">14,00 €</strong></p>
+                </article>
+                <article class="tarjeta plato">
+                    <h3 class="plato__titulo">Calamares a la andaluza</h3>
+                    <p class="plato__texto">Con limón y salsa alioli.</p>
+                    <p class="plato__texto"><strong class="plato__precio">11,50 €</strong></p>
+                </article>
+            </section>
+
+            <section id="postres">
+                <h2 class="titulo-seccion">Postres</h2>
+                <article class="tarjeta plato">
+                    <h3 class="plato__titulo">Tarta de queso casera</h3>
+                    <p class="plato__texto">Con mermelada de frutos rojos.</p>
+                    <p class="plato__texto"><strong class="plato__precio">5,00 €</strong></p>
+                </article>
+                <article class="tarjeta plato">
+                    <h3 class="plato__titulo">Tocino de cielo</h3>
+                    <p class="plato__texto">Dulce tradicional de yema.</p>
+                    <p class="plato__texto"><strong class="plato__precio">4,50 €</strong></p>
+                </article>
+                <article class="tarjeta plato">
+                    <h3 class="plato__titulo">Helado artesano</h3>
+                    <p class="plato__texto">Consulta los sabores del día.</p>
+                    <p class="plato__texto"><strong class="plato__precio">4,00 €</strong></p>
+                </article>
+            </section>
+
+            <section id="bebidas">
+                <h2 class="titulo-seccion">Bebidas</h2>
+                <table class="tabla tabla--estrecha">
+                    <thead>
+                        <tr>
+                            <th class="tabla__encabezado">Bebida</th>
+                            <th class="tabla__encabezado">Precio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="tabla__fila"><td class="tabla__celda">Caña de cerveza</td><td class="tabla__celda">1,80 €</td></tr>
+                        <tr class="tabla__fila"><td class="tabla__celda">Copa de vino de la tierra</td><td class="tabla__celda">3,00 €</td></tr>
+                        <tr class="tabla__fila"><td class="tabla__celda">Refrescos</td><td class="tabla__celda">2,20 €</td></tr>
+                        <tr class="tabla__fila"><td class="tabla__celda">Agua</td><td class="tabla__celda">1,50 €</td></tr>
+                        <tr class="tabla__fila"><td class="tabla__celda">Café</td><td class="tabla__celda">1,50 €</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2 class="titulo-seccion">Alérgenos</h2>
+                <p>Si tienes alguna alergia o intolerancia, avísanos antes de pedir. 
+                    Te ayudaremos a elegir con tranquilidad.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="pie">
+        <p class="etiqueta etiqueta--pie">Reservas</p>
+        <h2 class="pie__titulo">Tu próxima historia empieza en nuestra mesa</h2>
+        <button class="boton" data-accion="reservar">Haz tu reserva</button><br><br>
+        <a class="pie__enlace">¿Prefieres llamar? +34 956 000 000</a>
+        <p><b>Sabor con historia</b></p>
+        <p>Restaurante-bar en el Pósito de Labradores.</p>
+        <p>
+            <b>Visítanos</b><br>Calle Fuente, 14<br>Prado del Rey, Cádiz<br>+34 956 000 000
+            <br>hola@saborconhistoria.es
+        </p>
+
+        <p><b>Enlaces</b></p>
+        <a class="pie__enlace" href="carta.html">Carta</a><br>
+        <a class="pie__enlace">Reservas</a><br>
+        <a class="pie__enlace" href="index.html#historia">Nuestra historia</a><br>
+
+        <p><b>Síguenos</b></p>
+        <a class="pie__enlace">Instagram</a><br>
+        <a class="pie__enlace">Facebook</a><br>
+        <hr class="pie__separador">
+        <p class="pie__copyright">&copy; 2026 Sabor con historia. Todos los derechos reservados.</p>
+    </footer>
+    <!-- Ventana emergente de reserva (se construye al pulsar un botón de reserva) -->
+    <script src="js/reservas.js"></script>
+</body>
+</html>

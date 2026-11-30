@@ -1,0 +1,716 @@
+/* ==========================================================
+   Sabor con historia - Hoja de estilos principal (tema CLARO)
+   Fase 6: refactorización con clases reutilizables y BEM.
+   Paleta 60-30-10: crema (60%), verde (30%), terracota (10%).
+
+   ÍNDICE
+   1. Fuentes
+   2. Variables de diseño (tokens de color y tamaño)
+   3. Base: reinicio y elementos HTML (selectores de baja especificidad)
+   4. Páginas: bloque .pagina y sus modificadores
+   5. Estructura: .cabecera, .contenido
+   6. Objetos reutilizables: .navegacion, .lista-horizontal, .u-centrado
+   7. Componentes reutilizables: .boton, .titulo-pagina, .titulo-seccion,
+      .etiqueta, .entradilla, .tarjeta, .tabla, .campo, .cita, .lista-pasos, .mapa
+   8. Componentes BEM: .menu-principal, .migas, .indice-carta, .plato, .pie,
+      .reserva (ventana de reserva) y .mesa (mesa elegible)
+   9. Pantallas pequeñas
+
+   Reglas del archivo:
+   - Solo selectores de clase (máx. 0,2,0 de especificidad). Sin id,
+     sin !important, sin estilos en línea en el HTML.
+   - Todos los colores que cambian entre tema claro y oscuro son variables
+     "semánticas" (--color-*). estilos-oscuro.css solo las redefine.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. FUENTES
+   Un único @import, y el primero del archivo (si va después de
+   cualquier regla el navegador lo ignora).
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&family=Pinyon+Script&display=swap");
+
+
+/* ==========================================================
+   2. VARIABLES DE DISEÑO
+   ========================================================== */
+:root {
+    /* Paleta fija: no cambia con el tema */
+    --crema: #F7F0DC;
+    --verde: #304523;
+    --terracota: #BD4A22;
+    --dorado: #E1BD6E;
+    --naranja-claro: #E8B87A;
+    --acento-suave: #B8602F;
+    --tinta-banda: #231A14;
+    --blanco: #FFFFFF;
+    --mesa-libre: #2E7D32;
+    --mesa-elegida: #F2C230;
+
+    /* Tokens semánticos: los redefine estilos-oscuro.css */
+    --color-fondo: #F7F0DC;
+    --color-texto: #2E1C12;
+    --color-cabecera: #F7F0DC;
+    --color-pie: #304523;
+    --color-borde: #D6C7A0;
+    --color-superficie: #FFFAF0;
+    --color-superficie-alt: #ECDFBF;
+    --color-linea-titulo: #E1BD6E;
+    --color-titulo-seccion: #304523;
+    --color-acento-texto: #A4452C;
+    --color-enlace: #963617;
+    --color-etiqueta: #963617;
+    --color-marca: #304523;
+    --color-acento: #BD4A22;
+    --color-boton-hover: #963617;
+    --color-boton-off-fondo: #ECDFBF;
+    --color-boton-off-texto: #7A6A58;
+    --color-pastilla: #304523;
+    --color-pastilla-hover-texto: #FFFFFF;
+    --color-separador-pie: #6F7942;
+    --color-error: #B3261E;
+
+    /* Tamaños que cambian en pantallas pequeñas */
+    --tamano-titulo-seccion: 32px;
+}
+
+
+/* ==========================================================
+   3. BASE
+   Solo lo que afecta a todo el sitio: reinicio, tipografía de los
+   títulos, párrafos, enlaces y foco. Todo con 1 elemento (0,0,1).
+   ========================================================== */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Inter, Roboto, "Open Sans", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    margin: 0;
+}
+
+/* Familia de los títulos; el tamaño y el color los dan las clases */
+h1,
+h2,
+h3 {
+    font-family: "Pinyon Script", cursive;
+    font-weight: 400;
+}
+
+/* El tamaño del párrafo lo decide la página (ver .pagina) */
+p {
+    font-size: var(--tamano-texto, 16px);
+    margin: 8px 0 16px 0;
+}
+
+a {
+    color: var(--color-enlace);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+strong {
+    font-weight: bold;
+    color: var(--color-enlace);
+}
+
+/* Foco visible (anillo de 3 px de la guía). Un solo selector para
+   cualquier elemento enfocable; el pie cambia --color-foco. */
+:focus-visible {
+    outline: 3px solid var(--color-foco, var(--color-acento));
+    outline-offset: 2px;
+}
+
+
+/* ==========================================================
+   4. PÁGINAS  (bloque .pagina, se pone en <body>)
+   Cada página define aquí sus tamaños en lugar de redefinir
+   h1 / p en un <style> interno.
+     .pagina            -> carta   (texto 16px, h1 40px)
+     .pagina--portada   -> inicio  (texto 18px, h1 48px)
+     .pagina--historia  -> historia (texto 18px, h1 44px)
+   ========================================================== */
+.pagina {
+    --tamano-texto: 16px;
+    --tamano-entradilla: 19px;
+    --tamano-titulo-pagina: 40px;
+}
+
+.pagina--portada {
+    --tamano-texto: 18px;
+    --tamano-entradilla: 21px;
+    --tamano-titulo-pagina: 48px;
+}
+
+.pagina--historia {
+    --tamano-texto: 18px;
+    --tamano-entradilla: 21px;
+    --tamano-titulo-pagina: 44px;
+}
+
+
+/* ==========================================================
+   5. ESTRUCTURA
+   ========================================================== */
+.cabecera {
+    background-color: var(--color-cabecera);
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.contenido {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px 32px;
+}
+
+
+/* ==========================================================
+   6. OBJETOS REUTILIZABLES
+   ========================================================== */
+
+/* Contenedor flex común a los tres <nav> (cabecera, migas, índice).
+   Cada bloque BEM añade su propia alineación. */
+.navegacion {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Lista en fila sin viñetas: menú principal e índice de la carta */
+.lista-horizontal {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Utilidad de una sola función */
+.u-centrado {
+    text-align: center;
+}
+
+
+/* ==========================================================
+   7. COMPONENTES REUTILIZABLES
+   ========================================================== */
+
+/* ---------- Botón (Primary de la guía) ---------- */
+.boton {
+    background-color: var(--terracota);
+    color: var(--blanco);
+    border: none;
+    border-radius: 4px;
+    min-height: 44px;
+    /* altura táctil mínima */
+    padding: 10px 20px;
+    margin: var(--margen-boton, 8px 8px 8px 0);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background-color: var(--color-boton-hover);
+}
+
+.boton:disabled {
+    background-color: var(--color-boton-off-fondo);
+    color: var(--color-boton-off-texto);
+    cursor: not-allowed;
+}
+
+/* Variante sin relleno para acciones secundarias (Cancelar) */
+.boton--secundario {
+    background-color: transparent;
+    color: var(--color-texto);
+    box-shadow: inset 0 0 0 2px var(--color-borde);
+}
+
+.boton--secundario:hover {
+    background-color: var(--color-superficie-alt);
+}
+
+/* ---------- Título de página (h1) ---------- */
+.titulo-pagina {
+    font-size: var(--tamano-titulo-pagina);
+    line-height: 1.2;
+    color: var(--color-texto);
+    text-align: center;
+}
+
+/* ---------- Título de sección (h2) ---------- */
+.titulo-seccion {
+    font-size: var(--tamano-titulo-seccion);
+    line-height: 1.25;
+    color: var(--color-titulo-seccion);
+    border-bottom: 2px solid var(--color-linea-titulo);
+    padding-bottom: 5px;
+}
+
+.titulo-seccion--terracota {
+    color: var(--color-acento-texto);
+}
+
+.titulo-seccion--centrado {
+    text-align: center;
+}
+
+/* ---------- Etiqueta superior (NUESTRA COCINA, etc.) ---------- */
+.etiqueta {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-etiqueta);
+}
+
+/* Banda naranja de la portada ("Prado del Rey · Cádiz"): igual en ambos temas */
+.etiqueta--banda {
+    background-color: var(--naranja-claro);
+    color: var(--tinta-banda);
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 2px;
+    padding: 5px;
+}
+
+/* Etiqueta sobre el fondo verde del pie */
+.etiqueta--pie {
+    color: var(--dorado);
+}
+
+/* ---------- Entradilla: párrafo de introducción bajo el h1 ---------- */
+.entradilla {
+    font-size: var(--tamano-entradilla);
+    text-align: center;
+}
+
+/* ---------- Tarjeta: bloque de contenido con fondo y borde ---------- */
+.tarjeta {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 4px;
+    padding: 12px 20px;
+    margin-bottom: 16px;
+}
+
+/* ---------- Tabla ---------- */
+.tabla {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+}
+
+.tabla--centrada {
+    text-align: center;
+}
+
+.tabla--estrecha {
+    width: 60%;
+}
+
+.tabla__encabezado {
+    background-color: var(--verde);
+    color: var(--blanco);
+    padding: 10px;
+}
+
+/* La fila pinta el fondo; las celdas lo heredan. Así la cebra
+   (filas pares) se resuelve con un selector de 2 clases. */
+.tabla__fila {
+    background-color: var(--color-superficie);
+}
+
+.tabla__fila:nth-child(even) {
+    background-color: var(--color-superficie-alt);
+}
+
+.tabla__celda {
+    background-color: inherit;
+    border: 1px solid var(--color-borde);
+    padding: 10px;
+}
+
+/* ---------- Campo de formulario: etiqueta + control (input o select) ---------- */
+.campo {
+    margin: 0 0 16px 0;
+}
+
+.campo__etiqueta {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.campo__control {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+    border: 1px solid var(--color-borde);
+    border-radius: 4px;
+}
+
+/* ---------- Cita (historia) ---------- */
+.cita {
+    margin: 20px auto;
+    max-width: 600px;
+    padding: 10px 20px;
+    border-left: 4px solid var(--acento-suave);
+    font-style: italic;
+}
+
+/* ---------- Lista de pasos / línea del tiempo (historia) ---------- */
+.lista-pasos {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* ---------- Mapa incrustado (inicio) ---------- */
+.mapa {
+    display: block;
+    max-width: 100%;
+    margin: 0 auto;
+    border: 0;
+    border-radius: 4px;
+}
+
+
+/* ==========================================================
+   8. COMPONENTES BEM
+   Formato: bloque__elemento--modificador
+   ========================================================== */
+
+/* ---------- menu-principal (nav de la cabecera) ----------
+   Elementos: __marca, __lista, __enlace
+   Modificador: __enlace--activo (página actual) */
+.menu-principal {
+    justify-content: space-between;
+}
+
+.menu-principal__marca {
+    font-family: Fraunces, Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-marca);
+    margin: 0 0 8px 0;
+}
+
+.menu-principal__enlace {
+    color: var(--color-texto);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.menu-principal__enlace:hover,
+.menu-principal__enlace--activo {
+    text-decoration: none;
+    border-bottom-color: var(--color-acento);
+}
+
+/* ---------- migas (migas de pan de la carta) ---------- */
+.migas {
+    justify-content: flex-start;
+    font-size: 14px;
+    margin: 16px 0 8px 0;
+}
+
+/* ---------- indice-carta (botones tipo "pastilla") ----------
+   Elementos: __lista, __enlace */
+.indice-carta {
+    justify-content: center;
+    margin: 16px 0 24px 0;
+}
+
+.indice-carta__lista {
+    justify-content: center;
+    gap: 10px;
+}
+
+.indice-carta__enlace {
+    display: inline-block;
+    border: 1px solid var(--color-pastilla);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 14px;
+    color: var(--color-pastilla);
+}
+
+.indice-carta__enlace:hover {
+    background-color: var(--color-pastilla);
+    color: var(--color-pastilla-hover-texto);
+    text-decoration: none;
+}
+
+/* ---------- plato (tarjeta de plato; se combina con .tarjeta) ----------
+   Elementos: __titulo, __texto, __precio */
+.plato__titulo {
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--color-texto);
+    margin-bottom: 3px;
+}
+
+.plato__texto {
+    margin: 4px 0 8px 0;
+}
+
+.plato__precio {
+    font-size: 18px;
+    color: var(--color-acento-texto);
+}
+
+/* ---------- reserva (ventana emergente <dialog> de reserva) ----------
+   Se crea desde js/reservas.js.
+   Elementos: __contenido, __cabecera, __titulo, __cerrar, __intro,
+   __mesas, __leyenda, __plano, __ayuda, __fila, __error, __acciones,
+   __confirmacion, __datos, __termino, __valor */
+.reserva {
+    --tamano-texto: 16px;
+    width: calc(100% - 32px);
+    max-width: 540px;
+    max-height: calc(100vh - 32px);
+    padding: 0;
+    overflow: auto;
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+}
+
+.reserva::backdrop {
+    background-color: rgba(30, 20, 14, 0.65);
+}
+
+.reserva__contenido {
+    padding: 24px;
+}
+
+.reserva__cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.reserva__titulo {
+    font-size: 32px;
+    line-height: 1.2;
+    color: var(--color-acento-texto);
+    margin: 0 0 8px 0;
+}
+
+.reserva__cerrar {
+    min-width: 44px;
+    min-height: 44px;
+    background: none;
+    border: none;
+    border-radius: 4px;
+    color: var(--color-texto);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.reserva__cerrar:hover {
+    background-color: var(--color-superficie-alt);
+}
+
+.reserva__mesas {
+    margin: 0 0 16px 0;
+    padding: 0;
+    border: none;
+}
+
+.reserva__leyenda {
+    padding: 0;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.reserva__plano {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.reserva__ayuda {
+    font-size: 14px;
+    margin: 8px 0 0 0;
+}
+
+.reserva__fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.reserva__error {
+    min-height: 1.6em;
+    margin: 0 0 8px 0;
+    color: var(--color-error);
+    font-weight: 600;
+}
+
+.reserva__acciones {
+    --margen-boton: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.reserva__datos {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    margin: 16px 0 24px 0;
+}
+
+.reserva__termino {
+    font-weight: 700;
+}
+
+.reserva__valor {
+    margin: 0;
+}
+
+/* ---------- mesa (botón de una mesa dentro de .reserva__plano) ----------
+   Modificador: --elegida (amarillo; además lleva una marca ✓ para no
+   depender solo del color) */
+.mesa {
+    position: relative;
+    min-height: 56px;
+    padding: 0;
+    background-color: var(--mesa-libre);
+    color: var(--blanco);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mesa:hover {
+    filter: brightness(1.12);
+}
+
+.mesa--elegida {
+    background-color: var(--mesa-elegida);
+    color: var(--tinta-banda);
+    border-color: var(--tinta-banda);
+}
+
+.mesa--elegida::after {
+    content: "\2713";
+    position: absolute;
+    top: 2px;
+    right: 6px;
+    font-size: 12px;
+}
+
+/* ---------- pie (pie de página sobre fondo verde) ----------
+   Elementos: __titulo, __enlace, __separador, __copyright */
+.pie {
+    --color-foco: var(--dorado);
+    background-color: var(--color-pie);
+    color: var(--crema);
+    text-align: center;
+    padding: 48px 32px 24px 32px;
+    border-top: 4px solid var(--terracota);
+    margin-top: 48px;
+}
+
+.pie__titulo {
+    font-size: var(--tamano-titulo-seccion);
+    line-height: 1.25;
+    color: var(--crema);
+    padding-bottom: 5px;
+    max-width: 640px;
+    margin: 8px auto 16px auto;
+}
+
+.pie__enlace {
+    color: var(--crema);
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.pie__enlace:hover {
+    color: var(--dorado);
+}
+
+.pie__separador {
+    border: none;
+    border-top: 1px solid var(--color-separador-pie);
+    margin: 24px 0 16px 0;
+}
+
+.pie__copyright {
+    font-size: 14px;
+}
+
+
+/* ==========================================================
+   9. PANTALLAS PEQUEÑAS
+   ========================================================== */
+@media (max-width: 640px) {
+    :root {
+        --tamano-titulo-seccion: 26px;
+    }
+
+    .cabecera,
+    .pie {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .contenido {
+        padding: 16px;
+    }
+
+    .reserva__contenido {
+        padding: 16px;
+    }
+
+    .reserva__fila {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .reserva__plano {
+        gap: 6px;
+    }
+
+    .tabla__encabezado,
+    .tabla__celda {
+        padding: 6px 4px;
+        font-size: 13px;
+    }
+}

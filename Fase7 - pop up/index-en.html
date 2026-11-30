@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor con historia</title>
+
+    <!-- Hoja principal: variables, base y componentes (tema claro) -->
+    <link rel="stylesheet" href="estilos.css">
+
+    <!-- Hoja alternativa: solo redefine las variables de color (tema oscuro) -->
+    <link rel="alternate stylesheet" href="estilos-oscuro.css" title="Tema oscuro">
+
+    <!-- Lógica compartida: aplica el tema guardado antes de pintar la página -->
+    <script src="js/tema.js"></script>
+</head>
+<body class="pagina pagina--portada">
+    <header class="cabecera">
+        <nav class="navegacion menu-principal">
+            <h3 class="menu-principal__marca">Sabor con historia.</h3>
+            <ul class="lista-horizontal">
+                <li><a class="menu-principal__enlace" href="index-en.html">Home</a></li>
+                <li><a class="menu-principal__enlace" href="historia-en.html">Our Story</a></li>
+                <li><a class="menu-principal__enlace" href="carta-en.html">Menu</a></li>
+                <li><a class="menu-principal__enlace">Reservations</a></li>
+                <li><a class="menu-principal__enlace" href="index.html">ES</a> | EN</li>
+                <li><button class="boton" data-accion="tema">Dark mode</button></li>
+                <li><button class="boton" data-accion="reservar">Book a table</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenido">
+        <p class="etiqueta etiqueta--banda">Prado del Rey · Cádiz</p>
+        <h1 class="titulo-pagina">Tradition you can taste</h1>
+        <p class="entradilla">Traditional Andalusian cooking, made with local produce, in the historic Pósito de
+            Labradores. A place with memory, made for sitting down slowly.</p>
+        <p class="u-centrado">
+            <button class="boton">Discover the menu</button>
+            <button class="boton" data-accion="reservar">Book a table</button>
+        </p>
+        <article>
+            <section>
+                <p class="etiqueta">OUR KITCHEN</p>
+                <h2 class="titulo-seccion titulo-seccion--terracota">Flavours of our land</h2>
+                <a href="carta-en.html">See the full menu</a>
+            </section>
+            <section>
+                <p class="etiqueta">OUR STORY</p>
+                <h2 class="titulo-seccion titulo-seccion--terracota" id="historia">A building with memory</h2>
+                <p>
+                    Pósitos were public granaries where farmers stored grain to guarantee
+                    the village's food supply. Today, the Pósito de Labradores in Prado del Rey
+                    is a meeting place once again, now around the table.
+                </p>
+                <p class="u-centrado">
+                    <a href="historia-en.html">Read our story</a>
+                </p>
+            </section>
+            <section>
+                <p class="etiqueta">FIND US</p>
+                <h2 class="titulo-seccion titulo-seccion--terracota">Always close to you</h2>
+                <iframe class="mapa" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d399.41050232334203!2d-5.557036892830873!3d36.787740159739464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd0d1283fb7f2bff%3A0xf426037abf0cd875!2s11660%20Prado%20del%20Rey%2C%20C%C3%A1diz!5e0!3m2!1ses!2ses!4v1794409449391!5m2!1ses!2ses" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </section>
+            <section>
+                <p class="etiqueta">ALWAYS OPEN</p>
+                <h2 class="titulo-seccion titulo-seccion--terracota titulo-seccion--centrado">Opening hours</h2>
+                <table class="tabla tabla--centrada">
+                    <thead>
+                        <tr>
+                            <th class="tabla__encabezado">Monday</th>
+                            <th class="tabla__encabezado">Tuesday</th>
+                            <th class="tabla__encabezado">Wednesday</th>
+                            <th class="tabla__encabezado">Thursday</th>
+                            <th class="tabla__encabezado">Friday</th>
+                            <th class="tabla__encabezado">Saturday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="tabla__fila">
+                            <td class="tabla__celda">13:00 - 00:00</td>
+                            <td class="tabla__celda">13:00 - 00:00</td>
+                            <td class="tabla__celda">13:00 - 00:00</td>
+                            <td class="tabla__celda">13:00 - 00:00</td>
+                            <td class="tabla__celda">13:00 - 00:00</td>
+                            <td class="tabla__celda">13:00 - 00:00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </article>
+    </main>
+
+    <footer class="pie">
+        <p class="etiqueta etiqueta--pie">Reservations</p>
+        <h2 class="pie__titulo">Your next story starts at our table</h2>
+        <button class="boton" data-accion="reservar">Make your reservation</button><br><br>
+        <a class="pie__enlace">Prefer to call? +34 956 000 000</a>
+        <p><b>Sabor con historia</b></p>
+        <p>Restaurant-bar in the Pósito de Labradores.</p>
+        <p>
+            <b>Visit us</b><br>Calle Fuente, 14<br>Prado del Rey, Cádiz<br>+34 956 000 000
+            <br>hola@saborconhistoria.es
+        </p>
+
+        <p><b>Links</b></p>
+        <a class="pie__enlace" href="carta-en.html">Menu</a><br>
+        <a class="pie__enlace">Reservations</a><br>
+        <a class="pie__enlace" href="historia-en.html">Our story</a><br>
+
+        <p><b>Follow us</b></p>
+        <a class="pie__enlace">Instagram</a><br>
+        <a class="pie__enlace">Facebook</a><br>
+        <hr class="pie__separador">
+        <p class="pie__copyright">&copy; 2026 Sabor con historia. All rights reserved.</p>
+    </footer>
+
+    <!-- Ventana emergente de reserva (se construye al pulsar un botón de reserva) -->
+    <script src="js/reservas.js"></script>
+</body>
+</html>

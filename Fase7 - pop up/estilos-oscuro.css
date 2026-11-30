@@ -1,0 +1,61 @@
+/* ==========================================================
+   Sabor con historia - Hoja ALTERNATIVA: tema OSCURO
+   Se enlaza con rel="alternate stylesheet" y title="Tema oscuro",
+   siempre DESPUÉS de estilos.css.
+
+   Esta hoja ya no repite ningún selector de componente: solo
+   redefine las variables semánticas (--color-*) que estilos.css
+   declara en :root. Como las clases usan var(--color-*), todo el
+   sitio cambia de tema sin !important y sin guerra de especificidad.
+
+   Mantiene la identidad de la guía: terracota para las acciones,
+   verde como secundario y crema como color de texto.
+   Para ajustar el tema oscuro basta con editar los valores de abajo.
+   ========================================================== */
+
+/* Los controles del navegador (calendario, listas) también pasan a oscuro */
+:root {
+    color-scheme: dark;
+
+    /* Base */
+    --color-fondo: #1E140E;
+    /* marrón muy oscuro */
+    --color-texto: #F7F0DC;
+    /* crema (≈15:1 sobre el fondo) */
+
+    /* Estructura */
+    --color-cabecera: #2B1E15;
+    --color-pie: #182611;
+    /* verde muy oscuro */
+    --color-borde: #5A4535;
+    --color-separador-pie: #4A5A32;
+
+    /* Superficies: tarjetas y tablas */
+    --color-superficie: #2B1E15;
+    --color-superficie-alt: #34261B;
+
+    /* Títulos */
+    --color-linea-titulo: #5A4535;
+    --color-titulo-seccion: #E1BD6E;
+    --color-acento-texto: #E1BD6E;
+    --color-marca: #E1BD6E;
+
+    /* Texto de apoyo y enlaces */
+    --color-etiqueta: #E8B87A;
+    --color-enlace: #E1BD6E;
+    /* dorado de la paleta (≈10:1) */
+    --color-acento: #E1BD6E;
+    /* subrayados y anillo de foco */
+
+    /* Botones: la terracota se mantiene (blanco sobre #BD4A22 = 5,04:1, AA) */
+    --color-boton-hover: #D2592F;
+    --color-boton-off-fondo: #3A2B20;
+    --color-boton-off-texto: #A89880;
+
+    /* Pastillas del índice de la carta */
+    --color-pastilla: #E1BD6E;
+    --color-pastilla-hover-texto: #1E140E;
+
+    /* Mensajes de error (sobre la superficie oscura) */
+    --color-error: #FF9C93;
+}
