@@ -1,0 +1,40 @@
+/* ==========================================================
+   Sabor con historia - Hoja ALTERNATIVA: tema OSCURO
+   rel="alternate stylesheet" title="Tema oscuro"
+
+   Va DESPUÉS de estilos.css. Como todos los componentes usan
+   variables (var(--...)), aquí solo se redefinen los valores
+   en :root. No hay selectores repetidos ni !important.
+   Mantiene la identidad: terracota para las acciones, verde
+   como secundario y crema como color de texto.
+   ========================================================== */
+
+:root {
+    /* Fondos y texto */
+    --color-fondo: #1E140E;               /* marrón muy oscuro */
+    --color-texto: #F7F0DC;               /* crema (≈15:1 sobre el fondo) */
+    --color-cabecera-fondo: #2B1E15;
+    --color-superficie: #2B1E15;          /* tarjetas y celdas */
+    --color-superficie-alt: #34261B;      /* filas pares de tablas */
+    --color-borde: #5A4535;
+    --color-linea: #5A4535;               /* línea bajo títulos y hr */
+
+    /* Dorado de la paleta en títulos, enlaces y detalles (≈10:1) */
+    --color-titulo: #E1BD6E;
+    --color-marca: #E1BD6E;
+    --color-sobretitulo: #E8B87A;
+    --color-enlace: #E1BD6E;
+    --color-resalte: #E1BD6E;             /* foco y subrayado del menú */
+    --color-acento: #E1BD6E;
+    --color-pildora: #E1BD6E;
+    --color-pildora-hover-texto: #1E140E;
+
+    /* La terracota del botón se mantiene: blanco sobre #BD4A22 = 5,04:1 (AA) */
+    --color-boton-hover: #D2592F;
+    --color-boton-inactivo-fondo: #3A2B20;
+    --color-boton-inactivo-texto: #A89880;
+
+    /* Pie de página */
+    --color-pie-fondo: #182611;           /* verde muy oscuro */
+    --color-pie-linea: #4A5A32;
+}

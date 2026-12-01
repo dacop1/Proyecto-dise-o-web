@@ -33,41 +33,41 @@
    ========================================================== */
 :root {
     /* Tipografías */
-    --font-body: Inter, Roboto, "Open Sans", Arial, sans-serif;   /* texto */
-    --font-display: "Pinyon Script", cursive;                     /* títulos */
-    --font-brand: Fraunces, Georgia, serif;                       /* logo */
+    --fuente-texto: Inter, Roboto, "Open Sans", Arial, sans-serif;   /* texto */
+    --fuente-titulos: "Pinyon Script", cursive;                     /* títulos */
+    --fuente-marca: Fraunces, Georgia, serif;                       /* logo */
 
     /* Colores que NO cambian entre temas */
-    --color-primary: #BD4A22;       /* terracota: acento (10%) */
-    --color-secondary: #304523;     /* verde (30%) */
-    --color-gold: #E1BD6E;
-    --color-footer-text: #F7F0DC;
-    --color-badge-bg: #E8B87A;
-    --color-badge-text: #231A14;
-    --color-btn-text: #FFFFFF;
+    --color-principal: #BD4A22;       /* terracota: acento (10%) */
+    --color-secundario: #304523;     /* verde (30%) */
+    --color-dorado: #E1BD6E;
+    --color-pie-texto: #F7F0DC;
+    --color-etiqueta-fondo: #E8B87A;
+    --color-etiqueta-texto: #231A14;
+    --color-boton-texto: #FFFFFF;
 
     /* Colores que SÍ cambian en el tema oscuro */
-    --color-bg: #F7F0DC;            /* fondo crema (60%) */
-    --color-text: #2E1C12;
-    --color-header-bg: #F7F0DC;
-    --color-surface: #FFFAF0;       /* tarjetas y celdas */
-    --color-surface-alt: #ECDFBF;   /* filas pares de tablas */
-    --color-border: #D6C7A0;
-    --color-rule: #E1BD6E;          /* línea bajo títulos y hr */
-    --color-heading: #A4452C;
-    --color-brand: #304523;
-    --color-eyebrow: #963617;
-    --color-link: #963617;
-    --color-highlight: #BD4A22;     /* foco y subrayado del menú */
-    --color-accent: #B8602F;
-    --color-pill: #304523;
-    --color-pill-hover-text: #FFFFFF;
-    --color-btn: #BD4A22;
-    --color-btn-hover: #963617;
-    --color-btn-disabled-bg: #ECDFBF;
-    --color-btn-disabled-text: #7A6A58;
-    --color-footer-bg: #304523;
-    --color-footer-line: #6F7942;
+    --color-fondo: #F7F0DC;            /* fondo crema (60%) */
+    --color-texto: #2E1C12;
+    --color-cabecera-fondo: #F7F0DC;
+    --color-superficie: #FFFAF0;       /* tarjetas y celdas */
+    --color-superficie-alt: #ECDFBF;   /* filas pares de tablas */
+    --color-borde: #D6C7A0;
+    --color-linea: #E1BD6E;          /* línea bajo títulos y hr */
+    --color-titulo: #A4452C;
+    --color-marca: #304523;
+    --color-sobretitulo: #963617;
+    --color-enlace: #963617;
+    --color-resalte: #BD4A22;     /* foco y subrayado del menú */
+    --color-acento: #B8602F;
+    --color-pildora: #304523;
+    --color-pildora-hover-texto: #FFFFFF;
+    --color-boton: #BD4A22;
+    --color-boton-hover: #963617;
+    --color-boton-inactivo-fondo: #ECDFBF;
+    --color-boton-inactivo-texto: #7A6A58;
+    --color-pie-fondo: #304523;
+    --color-pie-linea: #6F7942;
 }
 
 
@@ -83,18 +83,18 @@ html {
 }
 
 body {
-    font-family: var(--font-body);
+    font-family: var(--fuente-texto);
     font-size: 16px;
     line-height: 1.6;
-    background-color: var(--color-bg);
-    color: var(--color-text);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
     margin: 0;
 }
 
 h1,
 h2,
 h3 {
-    font-family: var(--font-display);
+    font-family: var(--fuente-titulos);
     font-weight: 400;
 }
 
@@ -104,7 +104,7 @@ p {
 }
 
 a {
-    color: var(--color-link);
+    color: var(--color-enlace);
     font-weight: bold;
     text-decoration: none;
 }
@@ -115,31 +115,31 @@ a:hover {
 
 hr {
     border: none;
-    border-top: 1px solid var(--color-rule);
+    border-top: 1px solid var(--color-linea);
 }
 
 /* Foco visible al navegar con teclado */
 a:focus-visible,
 .boton:focus-visible {
-    outline: 3px solid var(--color-highlight);
+    outline: 3px solid var(--color-resalte);
     outline-offset: 2px;
 }
 
 /* Celdas de tabla (las clases de la tabla están en el apartado 5) */
 th {
-    background-color: var(--color-secondary);
+    background-color: var(--color-secundario);
     color: #FFFFFF;
     padding: 10px;
 }
 
 td {
     padding: 10px;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
 }
 
 tbody tr:nth-child(even) td {
-    background-color: var(--color-surface-alt);
+    background-color: var(--color-superficie-alt);
 }
 
 
@@ -149,9 +149,9 @@ tbody tr:nth-child(even) td {
 
 /* ----- Cabecera: marca a la izquierda y menú a la derecha ----- */
 .cabecera {
-    background-color: var(--color-header-bg);
+    background-color: var(--color-cabecera-fondo);
     padding: 16px 32px;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-borde);
 }
 
 .cabecera__nav {
@@ -163,12 +163,12 @@ tbody tr:nth-child(even) td {
 }
 
 .cabecera__marca {
-    font-family: var(--font-brand);
+    font-family: var(--fuente-marca);
     font-size: 26px;
     font-weight: 700;
     line-height: 1.1;
     margin: 0 0 8px 0;
-    color: var(--color-brand);
+    color: var(--color-marca);
 }
 
 /* ----- Contenido principal: centrado y con ancho máximo ----- */
@@ -181,28 +181,28 @@ main {
 /* ----- Pie de página ----- */
 .pie {
     /* En el pie el foco es dorado en los dos temas */
-    --color-highlight: var(--color-gold);
+    --color-resalte: var(--color-dorado);
 
-    background-color: var(--color-footer-bg);
-    color: var(--color-footer-text);
+    background-color: var(--color-pie-fondo);
+    color: var(--color-pie-texto);
     padding: 48px 32px 24px 32px;
-    border-top: 4px solid var(--color-primary);
+    border-top: 4px solid var(--color-principal);
     margin-top: 48px;
     text-align: center;
 }
 
 .pie__enlace {
-    color: var(--color-footer-text);
+    color: var(--color-pie-texto);
     font-weight: 500;
     text-decoration: underline;
 }
 
 .pie__enlace:hover {
-    color: var(--color-gold);
+    color: var(--color-dorado);
 }
 
 .pie__separador {
-    border-top-color: var(--color-footer-line);
+    border-top-color: var(--color-pie-linea);
     margin: 24px 0 16px 0;
 }
 
@@ -217,8 +217,8 @@ main {
 
 /* ----- boton: botón principal (terracota) ----- */
 .boton {
-    background-color: var(--color-btn);
-    color: var(--color-btn-text);
+    background-color: var(--color-boton);
+    color: var(--color-boton-texto);
     border: none;
     border-radius: 4px;
     min-height: 44px;               /* altura mínima para pantallas táctiles */
@@ -231,12 +231,12 @@ main {
 }
 
 .boton:hover {
-    background-color: var(--color-btn-hover);
+    background-color: var(--color-boton-hover);
 }
 
 .boton:disabled {
-    background-color: var(--color-btn-disabled-bg);
-    color: var(--color-btn-disabled-text);
+    background-color: var(--color-boton-inactivo-fondo);
+    color: var(--color-boton-inactivo-texto);
     cursor: not-allowed;
 }
 
@@ -259,7 +259,7 @@ main {
 }
 
 .menu__enlace {
-    color: var(--color-text);
+    color: var(--color-texto);
     font-size: 14px;
     font-weight: 500;
     padding: 6px 0;
@@ -270,22 +270,22 @@ main {
 .menu__enlace:hover,
 .menu__enlace--activo {
     text-decoration: none;
-    border-bottom-color: var(--color-highlight);
+    border-bottom-color: var(--color-resalte);
 }
 
 /* Variante del enlace: forma de píldora con borde */
 .menu__enlace--pildora {
     display: inline-block;
-    border: 1px solid var(--color-pill);
+    border: 1px solid var(--color-pildora);
     border-radius: 999px;
     padding: 6px 16px;
-    color: var(--color-pill);
+    color: var(--color-pildora);
 }
 
 .menu__enlace--pildora:hover {
-    background-color: var(--color-pill);
-    border-color: var(--color-pill);
-    color: var(--color-pill-hover-text);
+    background-color: var(--color-pildora);
+    border-color: var(--color-pildora);
+    color: var(--color-pildora-hover-texto);
 }
 
 /* ----- migas: ruta "Inicio > Carta" ----- */
@@ -298,8 +298,8 @@ main {
 
 /* ----- tarjeta: cada plato de la carta ----- */
 .tarjeta {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
     border-radius: 4px;
     padding: 12px 20px;
     margin-bottom: 16px;
@@ -319,27 +319,27 @@ main {
 .tarjeta__precio {
     font-size: 18px;
     font-weight: bold;
-    color: var(--color-heading);
+    color: var(--color-titulo);
 }
 
 /* ----- titulo-seccion: los h2 de cada sección ----- */
 .titulo-seccion {
     font-size: 32px;
     line-height: 1.25;
-    color: var(--color-heading);
-    border-bottom: 2px solid var(--color-rule);
+    color: var(--color-titulo);
+    border-bottom: 2px solid var(--color-linea);
     padding-bottom: 5px;
 }
 
 /* Variante: centrado y color acento (título "Horario") */
 .titulo-seccion--acento {
-    color: var(--color-accent);
+    color: var(--color-acento);
     text-align: center;
 }
 
 /* Variante: título del pie, sin línea inferior */
 .titulo-seccion--pie {
-    color: var(--color-footer-text);
+    color: var(--color-pie-texto);
     border-bottom: none;
     max-width: 640px;
     margin: 8px auto 16px auto;
@@ -347,8 +347,8 @@ main {
 
 /* ----- etiqueta: franja "Prado del Rey · Cádiz" ----- */
 .etiqueta {
-    background-color: var(--color-badge-bg);
-    color: var(--color-badge-text);
+    background-color: var(--color-etiqueta-fondo);
+    color: var(--color-etiqueta-texto);
     text-align: center;
     font-size: 14px;
     font-weight: 700;
@@ -362,7 +362,7 @@ main {
     margin: 20px auto;
     max-width: 600px;
     padding: 10px 20px;
-    border-left: 4px solid var(--color-accent);
+    border-left: 4px solid var(--color-acento);
     font-style: italic;
 }
 
@@ -409,19 +409,19 @@ main {
     font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--color-eyebrow);
+    color: var(--color-sobretitulo);
 }
 
 /* Variante dorada, para el pie */
 .sobretitulo--claro {
-    color: var(--color-gold);
+    color: var(--color-dorado);
 }
 
 /* Título principal (h1) de cada página */
 .titulo-pagina {
     font-size: 44px;
     line-height: 1.2;
-    color: var(--color-text);
+    color: var(--color-texto);
     text-align: center;
 }
 
