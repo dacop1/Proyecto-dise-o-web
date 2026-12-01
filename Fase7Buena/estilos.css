@@ -51,7 +51,6 @@
     --color-texto: #2E1C12;
     --color-cabecera-fondo: #F7F0DC;
     --color-superficie: #FFFAF0;       /* tarjetas y celdas */
-    --color-superficie-alt: #ECDFBF;   /* filas pares de tablas */
     --color-borde: #D6C7A0;
     --color-linea: #E1BD6E;          /* línea bajo títulos y hr */
     --color-titulo: #A4452C;
@@ -136,10 +135,6 @@ td {
     padding: 10px;
     background-color: var(--color-superficie);
     border: 1px solid var(--color-borde);
-}
-
-tbody tr:nth-child(even) td {
-    background-color: var(--color-superficie-alt);
 }
 
 
