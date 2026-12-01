@@ -1,0 +1,468 @@
+/* ==========================================================
+   SABOR CON HISTORIA - Hoja de estilos principal (tema claro)
+
+   ÍNDICE
+   1. Fuentes
+   2. Variables (colores y tipografías)
+   3. Elementos base (body, títulos, enlaces, tablas)
+   4. Estructura (cabecera, main, pie)
+   5. Componentes (boton, menu, migas, tarjeta, etiqueta,
+      cita, cronologia, tabla, mapa, titulo-seccion)
+   6. Utilidades (sobretitulo, titulo-pagina, entradilla,
+      texto-centrado)
+   7. Móvil
+
+   NOMBRES (metodología BEM):
+   - bloque:        .menu
+   - elemento:      .menu__enlace   (parte de un bloque)
+   - modificador:   .menu__enlace--activo (variante)
+
+   El tema oscuro (estilos-oscuro.css) solo cambia las
+   variables del apartado 2, no repite ningún selector.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. FUENTES
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&family=Pinyon+Script&display=swap");
+
+
+/* ==========================================================
+   2. VARIABLES
+   ========================================================== */
+:root {
+    /* Tipografías */
+    --font-body: Inter, Roboto, "Open Sans", Arial, sans-serif;   /* texto */
+    --font-display: "Pinyon Script", cursive;                     /* títulos */
+    --font-brand: Fraunces, Georgia, serif;                       /* logo */
+
+    /* Colores que NO cambian entre temas */
+    --color-primary: #BD4A22;       /* terracota: acento (10%) */
+    --color-secondary: #304523;     /* verde (30%) */
+    --color-gold: #E1BD6E;
+    --color-footer-text: #F7F0DC;
+    --color-badge-bg: #E8B87A;
+    --color-badge-text: #231A14;
+    --color-btn-text: #FFFFFF;
+
+    /* Colores que SÍ cambian en el tema oscuro */
+    --color-bg: #F7F0DC;            /* fondo crema (60%) */
+    --color-text: #2E1C12;
+    --color-header-bg: #F7F0DC;
+    --color-surface: #FFFAF0;       /* tarjetas y celdas */
+    --color-surface-alt: #ECDFBF;   /* filas pares de tablas */
+    --color-border: #D6C7A0;
+    --color-rule: #E1BD6E;          /* línea bajo títulos y hr */
+    --color-heading: #A4452C;
+    --color-brand: #304523;
+    --color-eyebrow: #963617;
+    --color-link: #963617;
+    --color-highlight: #BD4A22;     /* foco y subrayado del menú */
+    --color-accent: #B8602F;
+    --color-pill: #304523;
+    --color-pill-hover-text: #FFFFFF;
+    --color-btn: #BD4A22;
+    --color-btn-hover: #963617;
+    --color-btn-disabled-bg: #ECDFBF;
+    --color-btn-disabled-text: #7A6A58;
+    --color-footer-bg: #304523;
+    --color-footer-line: #6F7942;
+}
+
+
+/* ==========================================================
+   3. ELEMENTOS BASE
+   ========================================================== */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+}
+
+p {
+    font-size: 18px;
+    margin: 8px 0 16px 0;
+}
+
+a {
+    color: var(--color-link);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--color-rule);
+}
+
+/* Foco visible al navegar con teclado */
+a:focus-visible,
+.boton:focus-visible {
+    outline: 3px solid var(--color-highlight);
+    outline-offset: 2px;
+}
+
+/* Celdas de tabla (las clases de la tabla están en el apartado 5) */
+th {
+    background-color: var(--color-secondary);
+    color: #FFFFFF;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+tbody tr:nth-child(even) td {
+    background-color: var(--color-surface-alt);
+}
+
+
+/* ==========================================================
+   4. ESTRUCTURA
+   ========================================================== */
+
+/* ----- Cabecera: marca a la izquierda y menú a la derecha ----- */
+.cabecera {
+    background-color: var(--color-header-bg);
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.cabecera__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cabecera__marca {
+    font-family: var(--font-brand);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 8px 0;
+    color: var(--color-brand);
+}
+
+/* ----- Contenido principal: centrado y con ancho máximo ----- */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px 32px;
+}
+
+/* ----- Pie de página ----- */
+.pie {
+    /* En el pie el foco es dorado en los dos temas */
+    --color-highlight: var(--color-gold);
+
+    background-color: var(--color-footer-bg);
+    color: var(--color-footer-text);
+    padding: 48px 32px 24px 32px;
+    border-top: 4px solid var(--color-primary);
+    margin-top: 48px;
+    text-align: center;
+}
+
+.pie__enlace {
+    color: var(--color-footer-text);
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+.pie__enlace:hover {
+    color: var(--color-gold);
+}
+
+.pie__separador {
+    border-top-color: var(--color-footer-line);
+    margin: 24px 0 16px 0;
+}
+
+.pie__legal {
+    font-size: 14px;
+}
+
+
+/* ==========================================================
+   5. COMPONENTES
+   ========================================================== */
+
+/* ----- boton: botón principal (terracota) ----- */
+.boton {
+    background-color: var(--color-btn);
+    color: var(--color-btn-text);
+    border: none;
+    border-radius: 4px;
+    min-height: 44px;               /* altura mínima para pantallas táctiles */
+    padding: 10px 20px;
+    margin: 8px 8px 8px 0;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background-color: var(--color-btn-hover);
+}
+
+.boton:disabled {
+    background-color: var(--color-btn-disabled-bg);
+    color: var(--color-btn-disabled-text);
+    cursor: not-allowed;
+}
+
+/* ----- menu: lista de enlaces en fila (Flexbox) ----- */
+.menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Variante: botones tipo píldora centrados (índice de la carta) */
+.menu--pildoras {
+    justify-content: center;
+    gap: 10px;
+    margin: 16px 0 24px 0;
+}
+
+.menu__enlace {
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+/* Al pasar el ratón y en la página actual: subrayado de color */
+.menu__enlace:hover,
+.menu__enlace--activo {
+    text-decoration: none;
+    border-bottom-color: var(--color-highlight);
+}
+
+/* Variante del enlace: forma de píldora con borde */
+.menu__enlace--pildora {
+    display: inline-block;
+    border: 1px solid var(--color-pill);
+    border-radius: 999px;
+    padding: 6px 16px;
+    color: var(--color-pill);
+}
+
+.menu__enlace--pildora:hover {
+    background-color: var(--color-pill);
+    border-color: var(--color-pill);
+    color: var(--color-pill-hover-text);
+}
+
+/* ----- migas: ruta "Inicio > Carta" ----- */
+.migas {
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+    margin: 16px 0 8px 0;
+}
+
+/* ----- tarjeta: cada plato de la carta ----- */
+.tarjeta {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 12px 20px;
+    margin-bottom: 16px;
+}
+
+.tarjeta__titulo {
+    font-size: 22px;
+    line-height: 1.3;
+    margin-bottom: 3px;
+}
+
+.tarjeta__texto,
+.tarjeta__precio {
+    margin: 4px 0 8px 0;
+}
+
+.tarjeta__precio {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-heading);
+}
+
+/* ----- titulo-seccion: los h2 de cada sección ----- */
+.titulo-seccion {
+    font-size: 32px;
+    line-height: 1.25;
+    color: var(--color-heading);
+    border-bottom: 2px solid var(--color-rule);
+    padding-bottom: 5px;
+}
+
+/* Variante: centrado y color acento (título "Horario") */
+.titulo-seccion--acento {
+    color: var(--color-accent);
+    text-align: center;
+}
+
+/* Variante: título del pie, sin línea inferior */
+.titulo-seccion--pie {
+    color: var(--color-footer-text);
+    border-bottom: none;
+    max-width: 640px;
+    margin: 8px auto 16px auto;
+}
+
+/* ----- etiqueta: franja "Prado del Rey · Cádiz" ----- */
+.etiqueta {
+    background-color: var(--color-badge-bg);
+    color: var(--color-badge-text);
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px;
+}
+
+/* ----- cita: frase destacada con barra lateral ----- */
+.cita {
+    margin: 20px auto;
+    max-width: 600px;
+    padding: 10px 20px;
+    border-left: 4px solid var(--color-accent);
+    font-style: italic;
+}
+
+/* ----- cronologia: línea del tiempo (lista numerada) ----- */
+.cronologia {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* ----- tabla: horario y bebidas ----- */
+.tabla {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+}
+
+.tabla--estrecha {
+    width: 60%;
+}
+
+.tabla--centrada {
+    text-align: center;
+}
+
+/* ----- mapa: iframe de Google Maps ----- */
+.mapa {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    border: 0;
+    border-radius: 4px;
+}
+
+
+/* ==========================================================
+   6. UTILIDADES (clases pequeñas que se reutilizan en todas
+      las páginas)
+   ========================================================== */
+
+/* Texto pequeño en mayúsculas sobre un título (NUESTRA COCINA) */
+.sobretitulo {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-eyebrow);
+}
+
+/* Variante dorada, para el pie */
+.sobretitulo--claro {
+    color: var(--color-gold);
+}
+
+/* Título principal (h1) de cada página */
+.titulo-pagina {
+    font-size: 44px;
+    line-height: 1.2;
+    color: var(--color-text);
+    text-align: center;
+}
+
+/* Variante más grande, solo para la portada */
+.titulo-pagina--inicio {
+    font-size: 48px;
+}
+
+/* Párrafo de introducción bajo el título */
+.entradilla {
+    font-size: 21px;
+    text-align: center;
+}
+
+.texto-centrado {
+    text-align: center;
+}
+
+
+/* ==========================================================
+   7. MÓVIL (pantallas de hasta 640 px)
+   ========================================================== */
+@media (max-width: 640px) {
+
+    .cabecera,
+    .pie {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .titulo-seccion {
+        font-size: 26px;
+    }
+
+    th,
+    td {
+        padding: 6px 4px;
+        font-size: 13px;
+    }
+}
