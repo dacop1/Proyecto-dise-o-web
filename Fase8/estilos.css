@@ -1,5 +1,5 @@
 /* SABOR CON HISTORIA - estilos.css (guía de Figma: Lato, 7 colores, tamaños 48/36/24/16/14)
-   Índice: 1 Sistema visual · 2 Fondos · 3 Cajas · 4 Posicionamiento · 5 Componentes · 6 Utilidades y móvil
+   Índice: 1 Sistema visual · 2 Fondos · 3 Cajas · 4 Posicionamiento · 5 Componentes · 6 Utilidades
    Nombres BEM: bloque .menu, elemento .menu__enlace, modificador .menu__enlace--activo */
 
 
@@ -56,11 +56,6 @@ a {
 a:visited { color: var(--color-texto); }
 a:hover { text-decoration: underline; }
 
-a:focus-visible {
-    outline: 3px solid var(--color-principal);
-    outline-offset: 2px;
-}
-
 
 /* 2. FONDOS Y PRESENTACIÓN VISUAL */
 body { background-color: var(--color-fondo); }
@@ -71,25 +66,15 @@ body { background-color: var(--color-fondo); }
     color: var(--blanco);
 }
 
-/* Pie: puntos SVG que se repiten (capa 1) sobre un gradiente marrón-negro (capa 2) */
+/* Pie: gradiente de marrón a negro */
 .pie {
     background-color: var(--marron);
-    background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='3' cy='3' r='2' fill='%236B7B3A' fill-opacity='0.3'/%3E%3C/svg%3E"),
-        linear-gradient(180deg, var(--marron), var(--negro));
-    background-repeat: repeat, no-repeat;
-    background-size: 24px 24px, cover;
-    background-position: 0 0, center;
+    background-image: linear-gradient(180deg, var(--marron), var(--negro));
     color: var(--crema);
 }
 
 
 /* 3. MODELO DE CAJAS Y DIMENSIONES */
-/* border-box: el relleno y el borde no agrandan las cajas, así no hay desbordes */
-*,
-*::before,
-*::after { box-sizing: border-box; }
-
 img,
 iframe { max-width: 100%; }
 
@@ -99,7 +84,7 @@ main {
     padding: var(--espacio) 32px;
 }
 
-article > section { margin-bottom: 48px; }
+section { margin-bottom: 48px; }
 
 .tarjeta {
     border: 1px solid var(--gris-claro);
@@ -170,8 +155,6 @@ td {
     border-bottom: 1px solid var(--gris-claro);
 }
 
-html { scroll-padding-top: 88px; }   /* la cabecera fija no tapa los anclajes */
-
 .cabecera__nav {
     display: flex;
     justify-content: space-between;
@@ -224,11 +207,6 @@ html { scroll-padding-top: 88px; }   /* la cabecera fija no tapa los anclajes */
 }
 
 .boton:hover { background-color: var(--naranja-oscuro); }
-
-.boton:disabled {
-    background-color: var(--gris-claro);
-    cursor: not-allowed;
-}
 
 /* Menú: sin viñetas y con los elementos en horizontal (inline-block) */
 .menu {
@@ -283,18 +261,8 @@ html { scroll-padding-top: 88px; }   /* la cabecera fija no tapa los anclajes */
 
 .pie__legal { font-size: 14px; }
 
-/* Pseudoelemento: raya decorativa bajo cada título de sección */
-.titulo-seccion::after {
-    content: "";
-    display: block;
-    width: 64px;
-    height: 4px;
-    margin: 8px 0 0;
-    background-color: var(--color-principal);
-}
 
-
-/* 6. UTILIDADES Y MÓVIL */
+/* 6. UTILIDADES */
 .sobretitulo {
     margin-bottom: 4px;
     font-size: 14px;
@@ -315,23 +283,7 @@ html { scroll-padding-top: 88px; }   /* la cabecera fija no tapa los anclajes */
 .titulo-seccion--acento { color: var(--color-principal); }
 .titulo-seccion--pie { color: var(--crema); }
 
-.titulo-seccion--acento::after,
-.titulo-seccion--pie::after { margin: 8px auto 0; }
-
 .entradilla {
     max-width: 640px;
     margin: 0 auto 24px;
-}
-
-@media (max-width: 640px) {
-    .cabecera { position: static; }
-    h1 { font-size: 36px; }
-    h2 { font-size: 28px; }
-    .tabla--estrecha { width: 100%; }
-
-    th,
-    td {
-        padding: 6px;
-        font-size: 14px;
-    }
 }
