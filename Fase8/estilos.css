@@ -6,8 +6,9 @@
 /* 1. SISTEMA VISUAL Y TIPOGRAFÍA */
 @import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap");
 
-:root {
-    /* Paleta de la guía */
+:root 
+{
+    /* Paleta de colores */
     --naranja: #C4571A;
     --marron: #4A2A19;
     --oliva: #6B7B3A;
@@ -26,48 +27,80 @@
     --espacio: 16px;
 }
 
-body {
+body 
+{
     font-family: Lato, Arial, sans-serif;
     font-size: 16px;
     line-height: 1.6;
     color: var(--color-texto);
-    
+    margin: 0;
 }
 
-h1,
-h2,
-h3 {
+h1, h2, h3 
+{
     color: var(--negro);
     margin: 0 0 var(--espacio);
 }
 
-h1 { font-size: 48px; }
-h2 { font-size: 36px; }
-h3 { font-size: 24px; }
-p { margin: 0 0 var(--espacio); }
+h1 
+{ 
+    font-size: 48px; 
+}
+
+h2 
+{ 
+    font-size: 36px; 
+}
+
+h3 
+{ 
+    font-size: 24px; 
+}
+
+p 
+{ 
+    margin: 0 0 var(--espacio); 
+}
 
 /* Enlaces */
-a {
+a 
+{
     color: var(--naranja-oscuro);
     font-weight: bold;
     text-decoration: none;
 }
 
-a:visited { color: var(--color-texto); }
-a:hover { text-decoration: underline; }
+a:visited 
+{ 
+    color: var(--color-texto); 
+}
+
+a:hover 
+{ 
+    text-decoration: underline; 
+}
 
 
 /* 2. FONDOS Y PRESENTACIÓN VISUAL */
-body { background-color: var(--color-fondo); }
-.tarjeta, td { background-color: var(--blanco); }
+body 
+{ 
+    background-color: var(--color-fondo); 
+}
 
-.etiqueta {
+.tarjeta, td 
+{ 
+    background-color: var(--blanco); 
+}
+
+.etiqueta 
+{
     background-color: var(--oliva-oscuro);
     color: var(--blanco);
 }
 
 /* Pie: gradiente de marrón a negro */
-.pie {
+.pie 
+{
     background-color: var(--marron);
     background-image: linear-gradient(180deg, var(--marron), var(--negro));
     color: var(--crema);
@@ -75,32 +108,44 @@ body { background-color: var(--color-fondo); }
 
 
 /* 3. MODELO DE CAJAS Y DIMENSIONES */
-img,
-iframe { max-width: 100%; }
+img, iframe 
+{ 
+    max-width: 100%; 
+}
 
-main {
+main 
+{
     max-width: 900px;
     margin: 0 auto;
     padding: var(--espacio) 32px;
 }
 
-section { margin-bottom: 48px; }
+section 
+{ 
+    margin-bottom: 48px; 
+}
 
-.tarjeta {
+.tarjeta 
+{
     border: 1px solid var(--gris-claro);
     border-radius: 8px;
     padding: var(--espacio) 24px;
     margin-bottom: var(--espacio);
 }
 
-.tarjeta__titulo {
+.tarjeta__titulo 
+{
     margin-bottom: 4px;
     padding-right: 6rem;   /* deja sitio al precio */
 }
 
-.tarjeta__texto { margin: 0; }
+.tarjeta__texto 
+{ 
+    margin: 0; 
+}
 
-.cita {
+.cita 
+{
     max-width: 600px;
     margin: 24px auto;
     padding: var(--espacio) 24px;
@@ -108,7 +153,8 @@ section { margin-bottom: 48px; }
     font-style: italic;
 }
 
-.etiqueta {
+.etiqueta 
+{
     padding: 6px var(--espacio);
     border-radius: 8px;
     text-align: center;
@@ -116,26 +162,36 @@ section { margin-bottom: 48px; }
     font-size: 14px;
 }
 
-.tabla {
+.tabla 
+{
     border-collapse: collapse;
     width: 100%;
 }
 
-.tabla--estrecha { width: 60%; }
-.tabla--centrada { text-align: center; }
+.tabla--estrecha 
+{ 
+    width: 60%; 
+}
 
-th {
+.tabla--centrada 
+{
+    text-align: center; 
+}
+
+th 
+{
     background-color: var(--color-secundario);
     color: var(--blanco);
 }
 
-th,
-td {
+th, td 
+{
     padding: 12px;
     border: 1px solid var(--gris-claro);
 }
 
-.mapa {
+.mapa 
+{
     display: block;
     width: 100%;
     height: 450px;
@@ -146,7 +202,8 @@ td {
 
 /* 4. DISTRIBUCIÓN Y POSICIONAMIENTO */
 /* Cabecera fija (sticky); z-index alto para quedar por encima del contenido */
-.cabecera {
+.cabecera 
+{
     position: sticky;
     top: 0;
     z-index: 100;
@@ -155,22 +212,28 @@ td {
     border-bottom: 1px solid var(--gris-claro);
 }
 
-.cabecera__nav {
+.cabecera__nav 
+{
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
 }
 
-.cabecera__marca {
+.cabecera__marca 
+{
     margin: 0;
     color: var(--color-principal);
 }
 
 /* La tarjeta (relative) es el contenedor del precio, que va en su esquina (absolute) */
-.tarjeta { position: relative; }
+.tarjeta 
+{ 
+    position: relative; 
+}
 
-.tarjeta__precio {
+.tarjeta__precio 
+{
     position: absolute;
     top: var(--espacio);
     right: 24px;
@@ -179,12 +242,14 @@ td {
     color: var(--oliva-oscuro);
 }
 
-.cronologia {
+.cronologia 
+{
     max-width: 600px;
     margin: 0 auto;
 }
 
-.pie {
+.pie 
+{
     padding: 48px 32px 24px;
     margin-top: 48px;
     border-top: 4px solid var(--color-principal);
@@ -193,7 +258,8 @@ td {
 
 
 /* 5. COMPONENTES DE INTERFAZ */
-.boton {
+.boton 
+{
     background-color: var(--color-principal);
     color: var(--blanco);
     border: none;
@@ -206,64 +272,85 @@ td {
     cursor: pointer;
 }
 
-.boton:hover { background-color: var(--naranja-oscuro); }
+.boton:hover 
+{ 
+    background-color: var(--naranja-oscuro); 
+}
 
 /* Menú: sin viñetas y con los elementos en horizontal (inline-block) */
-.menu {
+.menu 
+{
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-.menu li {
+.menu li 
+{
     display: inline-block;
     margin: 0 8px;
 }
 
-.menu--pildoras { text-align: center; }
+.menu--pildoras 
+{ 
+    text-align: center; 
+}
 
 /* Estados del enlace: :visited (heredado de a), :hover, :active y página actual */
-.menu__enlace {
+.menu__enlace 
+{
     color: var(--color-texto);
     padding: 6px 0;
     border-bottom: 2px solid transparent;
 }
 
-.menu__enlace:hover,
-.menu__enlace--activo {
+.menu__enlace:hover, .menu__enlace--activo 
+{
     text-decoration: none;
     border-bottom-color: var(--color-principal);
 }
 
-.menu__enlace:active { color: var(--color-principal); }
+.menu__enlace:active 
+{ 
+    color: var(--color-principal); 
+}
 
 /* Variante píldora (va después para ganar a los estados anteriores) */
-.menu__enlace--pildora {
+.menu__enlace--pildora 
+{
     display: inline-block;
     padding: 6px var(--espacio);
     border: 1px solid var(--oliva-oscuro);
     border-radius: 999px;
 }
 
-.menu__enlace--pildora:hover {
+.menu__enlace--pildora:hover 
+{
     background-color: var(--oliva-oscuro);
     border-color: var(--oliva-oscuro);
     color: var(--blanco);
 }
 
-.enlace { text-decoration: underline; }
+.enlace 
+{ 
+    text-decoration: underline; 
+}
 
-.pie__enlace,
-.pie__enlace:visited {
+.pie__enlace, .pie__enlace:visited 
+{
     color: var(--crema);
     text-decoration: underline;
 }
 
-.pie__legal { font-size: 14px; }
+.pie__legal 
+{ 
+    font-size: 14px; 
+}
 
 
 /* 6. UTILIDADES */
-.sobretitulo {
+.sobretitulo 
+{
     margin-bottom: 4px;
     font-size: 14px;
     font-weight: bold;
@@ -272,18 +359,28 @@ td {
     color: var(--oliva-oscuro);
 }
 
-.sobretitulo--claro { color: var(--gris-claro); }
+.sobretitulo--claro 
+{ 
+    color: var(--gris-claro); 
+}
 
-.titulo-pagina,
-.titulo-seccion--acento,
-.titulo-seccion--pie,
-.entradilla,
-.texto-centrado { text-align: center; }
+.titulo-pagina, .titulo-seccion--acento, .titulo-seccion--pie, .entradilla, .texto-centrado 
+{ 
+    text-align: center; 
+}
 
-.titulo-seccion--acento { color: var(--color-principal); }
-.titulo-seccion--pie { color: var(--crema); }
+.titulo-seccion--acento 
+{ 
+    color: var(--color-principal); 
+}
 
-.entradilla {
+.titulo-seccion--pie 
+{ 
+    color: var(--crema); 
+}
+
+.entradilla 
+{
     max-width: 640px;
     margin: 0 auto 24px;
 }
