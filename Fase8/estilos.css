@@ -1,0 +1,337 @@
+/* SABOR CON HISTORIA - estilos.css (guía de Figma: Lato, 7 colores, tamaños 48/36/24/16/14)
+   Índice: 1 Sistema visual · 2 Fondos · 3 Cajas · 4 Posicionamiento · 5 Componentes · 6 Utilidades y móvil
+   Nombres BEM: bloque .menu, elemento .menu__enlace, modificador .menu__enlace--activo */
+
+
+/* 1. SISTEMA VISUAL Y TIPOGRAFÍA */
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap");
+
+:root {
+    /* Paleta de la guía */
+    --naranja: #C4571A;
+    --marron: #4A2A19;
+    --oliva: #6B7B3A;
+    --crema: #F6EEDD;
+    --gris-claro: #E5E1DB;
+    --negro: #1F1A17;
+    --blanco: #FFFFFF;
+    /* Variantes más oscuras para enlaces y texto pequeño (mejor contraste) */
+    --naranja-oscuro: #9F4313;
+    --oliva-oscuro: #55622D;
+    /* Roles de color y espaciado base */
+    --color-principal: var(--naranja);
+    --color-secundario: var(--oliva);
+    --color-fondo: var(--crema);
+    --color-texto: var(--marron);
+    --espacio: 16px;
+}
+
+body {
+    font-family: Lato, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-texto);
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--negro);
+    margin: 0 0 var(--espacio);
+}
+
+h1 { font-size: 48px; }
+h2 { font-size: 36px; }
+h3 { font-size: 24px; }
+p { margin: 0 0 var(--espacio); }
+
+/* Enlaces */
+a {
+    color: var(--naranja-oscuro);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:visited { color: var(--color-texto); }
+a:hover { text-decoration: underline; }
+
+a:focus-visible {
+    outline: 3px solid var(--color-principal);
+    outline-offset: 2px;
+}
+
+
+/* 2. FONDOS Y PRESENTACIÓN VISUAL */
+body { background-color: var(--color-fondo); }
+.tarjeta, td { background-color: var(--blanco); }
+
+.etiqueta {
+    background-color: var(--oliva-oscuro);
+    color: var(--blanco);
+}
+
+/* Pie: puntos SVG que se repiten (capa 1) sobre un gradiente marrón-negro (capa 2) */
+.pie {
+    background-color: var(--marron);
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='3' cy='3' r='2' fill='%236B7B3A' fill-opacity='0.3'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, var(--marron), var(--negro));
+    background-repeat: repeat, no-repeat;
+    background-size: 24px 24px, cover;
+    background-position: 0 0, center;
+    color: var(--crema);
+}
+
+
+/* 3. MODELO DE CAJAS Y DIMENSIONES */
+/* border-box: el relleno y el borde no agrandan las cajas, así no hay desbordes */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+img,
+iframe { max-width: 100%; }
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--espacio) 32px;
+}
+
+article > section { margin-bottom: 48px; }
+
+.tarjeta {
+    border: 1px solid var(--gris-claro);
+    border-radius: 8px;
+    padding: var(--espacio) 24px;
+    margin-bottom: var(--espacio);
+}
+
+.tarjeta__titulo {
+    margin-bottom: 4px;
+    padding-right: 6rem;   /* deja sitio al precio */
+}
+
+.tarjeta__texto { margin: 0; }
+
+.cita {
+    max-width: 600px;
+    margin: 24px auto;
+    padding: var(--espacio) 24px;
+    border-left: 4px solid var(--color-principal);
+    font-style: italic;
+}
+
+.etiqueta {
+    padding: 6px var(--espacio);
+    border-radius: 8px;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.tabla {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.tabla--estrecha { width: 60%; }
+.tabla--centrada { text-align: center; }
+
+th {
+    background-color: var(--color-secundario);
+    color: var(--blanco);
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid var(--gris-claro);
+}
+
+.mapa {
+    display: block;
+    width: 100%;
+    height: 450px;
+    border: 0;
+    border-radius: 8px;
+}
+
+
+/* 4. DISTRIBUCIÓN Y POSICIONAMIENTO */
+/* Cabecera fija (sticky); z-index alto para quedar por encima del contenido */
+.cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-fondo);
+    padding: var(--espacio) 32px;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+html { scroll-padding-top: 88px; }   /* la cabecera fija no tapa los anclajes */
+
+.cabecera__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.cabecera__marca {
+    margin: 0;
+    color: var(--color-principal);
+}
+
+/* La tarjeta (relative) es el contenedor del precio, que va en su esquina (absolute) */
+.tarjeta { position: relative; }
+
+.tarjeta__precio {
+    position: absolute;
+    top: var(--espacio);
+    right: 24px;
+    margin: 0;
+    font-weight: bold;
+    color: var(--oliva-oscuro);
+}
+
+.cronologia {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.pie {
+    padding: 48px 32px 24px;
+    margin-top: 48px;
+    border-top: 4px solid var(--color-principal);
+    text-align: center;
+}
+
+
+/* 5. COMPONENTES DE INTERFAZ */
+.boton {
+    background-color: var(--color-principal);
+    color: var(--blanco);
+    border: none;
+    border-radius: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    margin: 8px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton:hover { background-color: var(--naranja-oscuro); }
+
+.boton:disabled {
+    background-color: var(--gris-claro);
+    cursor: not-allowed;
+}
+
+/* Menú: sin viñetas y con los elementos en horizontal (inline-block) */
+.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu li {
+    display: inline-block;
+    margin: 0 8px;
+}
+
+.menu--pildoras { text-align: center; }
+
+/* Estados del enlace: :visited (heredado de a), :hover, :active y página actual */
+.menu__enlace {
+    color: var(--color-texto);
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.menu__enlace:hover,
+.menu__enlace--activo {
+    text-decoration: none;
+    border-bottom-color: var(--color-principal);
+}
+
+.menu__enlace:active { color: var(--color-principal); }
+
+/* Variante píldora (va después para ganar a los estados anteriores) */
+.menu__enlace--pildora {
+    display: inline-block;
+    padding: 6px var(--espacio);
+    border: 1px solid var(--oliva-oscuro);
+    border-radius: 999px;
+}
+
+.menu__enlace--pildora:hover {
+    background-color: var(--oliva-oscuro);
+    border-color: var(--oliva-oscuro);
+    color: var(--blanco);
+}
+
+.enlace { text-decoration: underline; }
+
+.pie__enlace,
+.pie__enlace:visited {
+    color: var(--crema);
+    text-decoration: underline;
+}
+
+.pie__legal { font-size: 14px; }
+
+/* Pseudoelemento: raya decorativa bajo cada título de sección */
+.titulo-seccion::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin: 8px 0 0;
+    background-color: var(--color-principal);
+}
+
+
+/* 6. UTILIDADES Y MÓVIL */
+.sobretitulo {
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--oliva-oscuro);
+}
+
+.sobretitulo--claro { color: var(--gris-claro); }
+
+.titulo-pagina,
+.titulo-seccion--acento,
+.titulo-seccion--pie,
+.entradilla,
+.texto-centrado { text-align: center; }
+
+.titulo-seccion--acento { color: var(--color-principal); }
+.titulo-seccion--pie { color: var(--crema); }
+
+.titulo-seccion--acento::after,
+.titulo-seccion--pie::after { margin: 8px auto 0; }
+
+.entradilla {
+    max-width: 640px;
+    margin: 0 auto 24px;
+}
+
+@media (max-width: 640px) {
+    .cabecera { position: static; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 28px; }
+    .tabla--estrecha { width: 100%; }
+
+    th,
+    td {
+        padding: 6px;
+        font-size: 14px;
+    }
+}
