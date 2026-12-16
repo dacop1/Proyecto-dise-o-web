@@ -108,6 +108,18 @@ body
 
 
 /* 3. MODELO DE CAJAS Y DIMENSIONES */
+
+
+/* box-sizing: border-box hace que el ancho y el alto de cada elemento
+   incluyan su relleno (padding) y su borde. Así las dimensiones son
+   predecibles y se evitan desbordamientos. El selector * lo aplica a
+   todos los elementos, también a ::before y ::after. */
+*, *::before, *::after
+{
+    box-sizing: border-box;
+}
+
+
 img, iframe 
 { 
     max-width: 100%; 
