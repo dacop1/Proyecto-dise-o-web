@@ -384,3 +384,37 @@ th, td
     max-width: 640px;
     margin: 0 auto 24px;
 }
+
+
+/* 7. TEMA OSCURO SIN JS */
+.boton--tema
+{
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+#modo-oscuro
+{
+    position: absolute;
+    opacity: 0;
+}
+
+:root:has(#modo-oscuro:checked)
+{
+    --naranja-claro: #F0955A;
+    --oliva-claro: #BFD080;
+    --color-fondo: var(--negro);
+    --color-texto: var(--crema);
+}
+
+:where(:root:has(#modo-oscuro:checked))
+{
+    h1, h2, h3 { color: var(--crema); }
+    a { color: var(--naranja-claro); }
+    .tarjeta, td { background-color: var(--marron); }
+    .tarjeta, th, td { border-color: var(--oliva-oscuro); }
+    .cabecera { border-bottom-color: var(--marron); }
+    .sobretitulo, .tarjeta__precio { color: var(--oliva-claro); }
+    .sobretitulo--claro { color: var(--gris-claro); }
+    .menu__enlace--pildora { border-color: var(--oliva-claro); }
+}
